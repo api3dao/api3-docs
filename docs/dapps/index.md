@@ -5,7 +5,7 @@ pageHeader: dApps
 
 <PageHeader/>
 
-# "Oracles that pay you"
+# Receive OEV Rewards for your DeFi project
 
 API3 provides data feeds and pays dApps for using them.
 
