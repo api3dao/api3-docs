@@ -183,14 +183,14 @@ If you want to see what happens under the hood, you can click "Verified," which 
 ```json
 {
   "stage": "production",
-  "version": "4.5.0",
-  "currentTimestamp": "1784020220",
-  "deploymentTimestamp": "1783579600",
-  "configHash": "0x2e55b08ec13ce549a02e86ec14a9855b8e7395e6fe607fd914acd5177c867ff8",
-  "certifiedAirnodes": ["0x9dB03a07bE313B3C08261B1d1606D511f3560D9e"]
+  "version": "4.9.0",
+  "currentTimestamp": "1798460314",
+  "deploymentTimestamp": "1798136091",
+  "configHash": "0x6a34ebbb04f14d857657958d2c0924ed579ae8fc8fd58f7a50838cd2ff98eb1a",
+  "certifiedAirnodes": ["0xE4BA4A88669924F52D8f456BD52B4f4d8fEC2330"]
 }
 ```
 
 We know that CoinGecko is a reputable API provider, they own the `coingecko.com` domain, and this response comes from that domain.
-`certifiedAirnodes` is the list of addresses of the accounts that CoinGecko uses to sign its data (only `0x9dB03a07bE313B3C08261B1d1606D511f3560D9e` in this case), and the Market frontend confirms that the respective data feed is configured to use data signed by one of these certified accounts.
-Finally, all recent data points signed by CoinGecko can be fetched directly from them through https://signed-api.coingecko.com/public/0x9dB03a07bE313B3C08261B1d1606D511f3560D9e.
+`certifiedAirnodes` is the list of addresses of the accounts that CoinGecko uses to sign its data (only one in this case), and the Market frontend confirms that the respective data feed is configured to use data signed by one of these certified accounts.
+Finally, all recent data points signed by CoinGecko can be fetched directly from them by appending that address to `https://signed-api.coingecko.com/public/`.
