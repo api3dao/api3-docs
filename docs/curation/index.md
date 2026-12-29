@@ -43,17 +43,15 @@ The OEV captured during volatile periods more than compensates, providing API3 w
 
 ## Vaults
 
-API3 operates multiple vaults across Ethereum mainnet, Base, and the Robinhood chain.
+API3 operates multiple vaults across Ethereum mainnet and Base.
 All vaults share the same [role structure](/curation/roles-and-operations) and [risk framework](/curation/risk-management).
 
-| Vault                          | Network   | Asset | Strategy                             |
-| ------------------------------ | --------- | ----- | ------------------------------------ |
-| [Api3&nbsp;Core](#api3-core)   | Ethereum  | USDC  | Conservative, blue-chip collateral   |
-| [Kabu](#kabu)                  | Ethereum  | USDC  | Mid-cap governance tokens            |
-| [Kabu](#kabu)                  | Base      | WETH  | Governance tokens and wrapped majors |
-| [Api3&nbsp;dCOMP](#api3-dcomp) | Ethereum  | USDC  | Dedicated dCOMP collateral market    |
-| [Purinta](#purinta)            | Ethereum  | USDC  | Meme token collateral markets        |
-| [Purinta](#purinta)            | Robinhood | USDG  | Meme token collateral markets        |
+| Vault                          | Network  | Asset | Strategy                             |
+| ------------------------------ | -------- | ----- | ------------------------------------ |
+| [Api3&nbsp;Core](#api3-core)   | Ethereum | USDC  | Conservative, blue-chip collateral   |
+| [Kabu](#kabu)                  | Ethereum | USDC  | Mid-cap governance tokens            |
+| [Kabu](#kabu)                  | Base     | WETH  | Governance tokens and wrapped majors |
+| [Api3&nbsp;dCOMP](#api3-dcomp) | Ethereum | USDC  | Dedicated dCOMP collateral market    |
 
 Each vault section below lists the markets it supplies, with the liquidation loan-to-value (LLTV) ratio and supply cap configured for each.
 An LLTV is fixed for the lifetime of a Morpho market, while [supply caps](/curation/risk-management#supply-caps) are reviewed and adjusted as conditions evolve - follow the vault links below for current values.
@@ -121,29 +119,6 @@ The Api3 dCOMP vault supplies the USDC borrow-side liquidity for this market, ma
 | [dCOMP / USDC](https://app.morpho.org/ethereum/market/0x24852d8d7464402ddcd717415e009d42bf7427d6a8893487f83c75ee0f4a0ea6) | `0x24852d8d…0ea6` | 62.5% | 12M USDC   |
 | [cbBTC / USDC](https://app.morpho.org/ethereum/market/0xba3ba077d9c838696b76e29a394ae9f0d1517a372e30fd9a0fc19c516fb4c5a7) | `0xba3ba077…c5a7` | 86%   | 10M USDC   |
 
-### Purinta
-
-Purinta is a pair of meme token lending vaults curated by API3: a USDC vault on Ethereum mainnet and a USDG vault on the Robinhood chain.
-Each supplies the borrow-side liquidity for a set of isolated meme token markets.
-
-Meme tokens are more volatile and higher-risk than blue-chip collateral, so a market is only listed when its token has enough on-chain liquidity to support healthy swaps and liquidations. Supply caps and LLTVs are configured conservatively to limit that exposure.
-
-**Ethereum (USDC)**
-
-| Market                                                                                                                      | Market ID         | LLTV  | Supply cap |
-| --------------------------------------------------------------------------------------------------------------------------- | ----------------- | ----- | ---------- |
-| [SPX6900 / USDC](https://app.morpho.org/ethereum/market/0x31a277fde40c1bd37dd00cb2167fe1d5831b450efecc63323679228a101e9979) | `0x31a277fd…9979` | 62.5% | 500k USDC  |
-
-**Robinhood (USDG)**
-
-| Market                                                                                                                             | Market ID         | LLTV  | Supply cap |
-| ---------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ----- | ---------- |
-| [PONS / USDG](https://app.morpho.org/robinhood-chain/market/0x1a31d1c8c05a98b94777663912e4166bf50f3fcdc9c3c3d29deb55634ac58239)    | `0x1a31d1c8…8239` | 62.5% | 1M USDG    |
-| [CASHCAT / USDG](https://app.morpho.org/robinhood-chain/market/0x7c1e38bf461da47df9805ae9b7e97a12ec023625a1f92d2a403b3b9a92260894) | `0x7c1e38bf…0894` | 62.5% | 500k USDG  |
-| [AI / USDG](https://app.morpho.org/robinhood-chain/market/0xe5a6d99c3721ef2ab00fb16f0ad226bc7c87a90394f82e27dc6bbca4b1d95c5d)      | `0xe5a6d99c…5c5d` | 62.5% | 300k USDG  |
-
-These markets are surfaced to borrowers through [Purinta app](https://purinta.xyz), a meme token lending interface.
-
 ## Liquidity adapter
 
 Alongside its collateral markets, each vault designates one deep, blue-chip market as its **liquidity adapter**, which serves two purposes.
@@ -154,24 +129,21 @@ It also holds whatever the collateral markets cannot currently absorb, so that l
 
 Because this market is a yield destination for unallocated liquidity, not part of a vault's collateral strategy, it is listed separately from the tables above.
 
-| Vault                                             | Network   | Market                                                                                                                          | Market ID         | LLTV  |
-| ------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ----- |
-| Api3&nbsp;Core, Kabu,<br>Api3&nbsp;dCOMP, Purinta | Ethereum  | [wstETH / USDC](https://app.morpho.org/ethereum/market/0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc)      | `0xb323495f…86cc` | 86%   |
-| Kabu                                              | Base      | [wstETH / WETH](https://app.morpho.org/base/market/0x3a4048c64ba1b375330d376b1ce40e4047d03b47ab4d48af484edec9fec801ba)          | `0x3a4048c6…01ba` | 94.5% |
-| Purinta                                           | Robinhood | [USDe / USDG](https://app.morpho.org/robinhood-chain/market/0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6) | `0xc845da65…ddd6` | 91.5% |
+| Vault                                    | Network  | Market                                                                                                                     | Market ID         | LLTV  |
+| ---------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------- | ----- |
+| Api3&nbsp;Core, Kabu,<br>Api3&nbsp;dCOMP | Ethereum | [wstETH / USDC](https://app.morpho.org/ethereum/market/0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc) | `0xb323495f…86cc` | 86%   |
+| Kabu                                     | Base     | [wstETH / WETH](https://app.morpho.org/base/market/0x3a4048c64ba1b375330d376b1ce40e4047d03b47ab4d48af484edec9fec801ba)     | `0x3a4048c6…01ba` | 94.5% |
 
 ## Accessing the vaults
 
 Each of the vaults can be also accessed through the Morpho app, where API3 operates as a [verified curator.](https://forum.morpho.org/c/vaults/api3/57) Live figures - total deposits, APY, enabled markets, and current supply caps - are shown there.
 
-| Vault           | Network   | Address                                      | Link                                                                                                                   |
-| --------------- | --------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Api3&nbsp;Core  | Ethereum  | `0xe2221Aa07ec3266DA87763E2b1e28d07A8a4e53b` | [View on Morpho](https://app.morpho.org/ethereum/vault/0xe2221Aa07ec3266DA87763E2b1e28d07A8a4e53b/api3-core-usdc)      |
-| Kabu            | Ethereum  | `0x54210d3f1A066413891AF9E17210E787d5C6e3f4` | [View on Morpho](https://app.morpho.org/ethereum/vault/0x54210d3f1A066413891AF9E17210E787d5C6e3f4/kabu-usdc)           |
-| Kabu            | Base      | `0x4D72Fed1b6cE42F8Dea811F7b6685EbE4Ec04E01` | [View on Morpho](https://app.morpho.org/base/vault/0x4D72Fed1b6cE42F8Dea811F7b6685EbE4Ec04E01/kabu-weth)               |
-| Api3&nbsp;dCOMP | Ethereum  | `0x36cfe1568461E499391ef0A555300F1ae2da2439` | [View on Morpho](https://app.morpho.org/ethereum/vault/0x36cfe1568461E499391ef0A555300F1ae2da2439/api3-dcomp-usdc)     |
-| Purinta         | Ethereum  | `0xc92A37Fd0250F4eecF092960a2F70A1334217528` | [View on Morpho](https://app.morpho.org/ethereum/vault/0xc92A37Fd0250F4eecF092960a2F70A1334217528/purinta-usdc)        |
-| Purinta         | Robinhood | `0x37788ff0c1d4e45A7FE06BC7e71e0cc00121d0A8` | [View on Morpho](https://app.morpho.org/robinhood-chain/vault/0x37788ff0c1d4e45A7FE06BC7e71e0cc00121d0A8/purinta-usdg) |
+| Vault           | Network  | Address                                      | Link                                                                                                               |
+| --------------- | -------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Api3&nbsp;Core  | Ethereum | `0xe2221Aa07ec3266DA87763E2b1e28d07A8a4e53b` | [View on Morpho](https://app.morpho.org/ethereum/vault/0xe2221Aa07ec3266DA87763E2b1e28d07A8a4e53b/api3-core-usdc)  |
+| Kabu            | Ethereum | `0x54210d3f1A066413891AF9E17210E787d5C6e3f4` | [View on Morpho](https://app.morpho.org/ethereum/vault/0x54210d3f1A066413891AF9E17210E787d5C6e3f4/kabu-usdc)       |
+| Kabu            | Base     | `0x4D72Fed1b6cE42F8Dea811F7b6685EbE4Ec04E01` | [View on Morpho](https://app.morpho.org/base/vault/0x4D72Fed1b6cE42F8Dea811F7b6685EbE4Ec04E01/kabu-weth)           |
+| Api3&nbsp;dCOMP | Ethereum | `0x36cfe1568461E499391ef0A555300F1ae2da2439` | [View on Morpho](https://app.morpho.org/ethereum/vault/0x36cfe1568461E499391ef0A555300F1ae2da2439/api3-dcomp-usdc) |
 
 ## Fees
 
