@@ -99,11 +99,6 @@ function nav() {
       activeMatch: '/oev/.*',
     },
     {
-      text: 'Curation',
-      link: '/curation/',
-      activeMatch: '/curation/.*',
-    },
-    {
       text: 'DAO',
       link: '/dao/',
       activeMatch: '/dao/.*',

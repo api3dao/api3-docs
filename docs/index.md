@@ -16,9 +16,6 @@ hero:
       text: About OEV
       link: /oev/
     - theme: brand
-      text: About curation
-      link: /curation/
-    - theme: brand
       text: About the DAO
       link: /dao/
 ---
