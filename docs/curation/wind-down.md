@@ -18,24 +18,19 @@ The [disclosure](/curation/disclosure) applies to everything on it.
 
 ## What to do
 
-- **Depositors** withdraw from the vault.
-- **Borrowers** repay the loan and withdraw the collateral.
-- **Lenders** who supplied a market directly withdraw as liquidity frees up.
+- **Vault depositors** need to withdraw from the vault.
+- **Market borrowers** need to repay the loan and withdraw the collateral.
+- **Lenders** who supplied a market directly need to withdraw as liquidity frees up.
 
-Positions need to be closed before the price feeds go off, see the timeline.
+## Deadline
 
-## Timeline
-
-| When                    | What                                                                                                                                        |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| January 2027            | The vaults move their liquidity out of the markets and hold it idle. Deposits are closed and the performance fee is 0%.                     |
-| By end of February 2027 | The API3 price feeds that price these markets are switched off. A market without a working price feed can no longer be liquidated reliably. |
-| March 31, 2027          | API3 stops curating the vaults.                                                                                                             |
+The API3 price feeds that price these markets are switched off by the end of February 2027.
+A market without a working price feed can no longer be liquidated reliably, so positions need to be closed before then.
 
 ## Vaults
 
-The vaults accept no new deposits and charge no fees.
-Their liquidity is withdrawn from the markets and held idle, where it earns nothing, so the vault yield falls to zero.
+The vaults have withdrawn their liquidity from the markets and hold it idle, where it earns nothing, so the vault yield falls to zero.
+They accept no new deposits and charge no fees.
 
 Withdraw through the Morpho app, using the links under [accessing the vaults](/curation/#accessing-the-vaults), or directly from the vault contract.
 
@@ -83,7 +78,7 @@ A feed updates when the price moves past its deviation threshold or when its hea
 Repaying a loan and withdrawing supplied assets do not read the price, so both work with or without the feed.
 Borrowing, withdrawing collateral while a loan is open, and liquidations do read it.
 Once the feed is off, a market can no longer be liquidated reliably, which exposes any lender still in it to bad debt.
-This is why positions need to be closed before the end of February.
+This is why positions need to be closed before the [deadline](#deadline).
 
 ## Morpho app
 
