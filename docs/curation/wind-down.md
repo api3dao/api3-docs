@@ -36,7 +36,6 @@ Withdraw through the Morpho app, using the links under [accessing the vaults](/c
 
 - Assets the vault holds idle can be withdrawn at any time.
 - Assets still in a market come back as borrowers repay. A withdrawal draws on the idle balance and on the vault's [liquidity market](/curation/#liquidity-adapter), so a large one may have to wait for repayments.
-- Anyone can pull a vault's assets out of a market early with a [forced deallocation](/curation/roles-and-operations#allocation-and-rebalancing), subject to a small penalty.
 
 ## Markets
 
@@ -77,7 +76,7 @@ A feed updates when the price moves past its deviation threshold or when its hea
 
 Repaying a loan and withdrawing supplied assets do not read the price, so both work with or without the feed.
 Borrowing, withdrawing collateral while a loan is open, and liquidations do read it.
-Once the feed is off, a market can no longer be liquidated reliably, which exposes any lender still in it to bad debt.
+Once the feed is off, the market no longer has a live price, so it can no longer be liquidated reliably, which exposes any lender still in it to bad debt.
 This is why positions need to be closed before the [deadline](#deadline).
 
 ## Morpho app
