@@ -59,6 +59,8 @@ This creates a direct alignment of incentives:
 - Every risk parameter decision - market selection, supply caps, LLTV configuration - directly affects API3's own capital.
 - External depositors benefit from the same risk management applied to protect the API3 treasury.
 
+As part of the [wind-down](/curation/wind-down), API3 withdraws its treasury deposits from the vaults.
+
 This "skin in the game" model stands in contrast to curators who manage exclusively third-party capital with limited personal exposure to their risk decisions.
 
 ## Bad debt and shortfalls

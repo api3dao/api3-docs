@@ -4,6 +4,10 @@ module.exports = [
     link: '/curation/',
   },
   {
+    text: 'Wind-down',
+    link: '/curation/wind-down',
+  },
+  {
     text: 'Roles and operations',
     link: '/curation/roles-and-operations',
   },

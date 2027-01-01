@@ -15,6 +15,15 @@ Morpho Vaults aggregate deposits and allocate them across these markets, abstrac
 As a curator, API3 selects lending markets, manages risk parameters, and allocates capital to generate yield for vault depositors.
 API3 operates a set of vaults across multiple networks, each targeting different markets and strategies.
 
+::: warning ⚠️ Wind-down
+
+API3 is winding down its curated vaults, and curation ends by March 31, 2027.
+The vaults no longer accept deposits.
+See [Wind-down](/curation/wind-down) for what this means for depositors and borrowers.
+The rest of this section describes how the vaults were set up to operate before the wind-down.
+
+:::
+
 ::: info 💡 Tip
 
 For quick reference, you can copy-paste [`llms-full.txt`](https://docs.api3.org/llms-full.txt) to your choice of AI assistant.
@@ -26,7 +35,7 @@ For quick reference, you can copy-paste [`llms-full.txt`](https://docs.api3.org/
 Unlike most curators who manage third-party capital exclusively, API3 deploys a majority of its own treasury as the primary supplier in its vaults.
 This means API3 has direct financial exposure to every market it enables and every risk decision it makes.
 
-External depositors are welcome to supply alongside the API3 treasury, benefiting from the same risk management and yield strategies, with the assurance that API3's own capital is subject to identical conditions.
+External depositors supply alongside the API3 treasury, benefiting from the same risk management and yield strategies, with the assurance that API3's own capital is subject to identical conditions.
 
 ## OEV advantage
 
@@ -53,8 +62,8 @@ All vaults share the same [role structure](/curation/roles-and-operations) and [
 | [Kabu](#kabu)                  | Base     | WETH  | Governance tokens and wrapped majors |
 | [Api3&nbsp;dCOMP](#api3-dcomp) | Ethereum | USDC  | Dedicated dCOMP collateral market    |
 
-Each vault section below lists the markets it supplies, with the liquidation loan-to-value (LLTV) ratio and supply cap configured for each.
-An LLTV is fixed for the lifetime of a Morpho market, while [supply caps](/curation/risk-management#supply-caps) are reviewed and adjusted as conditions evolve - follow the vault links below for current values.
+Each vault section below lists the markets it supplies, with the liquidation loan-to-value (LLTV) ratio of each.
+An LLTV is fixed for the lifetime of a Morpho market, while [supply caps](/curation/risk-management#supply-caps) are reduced to zero during the wind-down - follow the vault links below for current values.
 
 ### Api3 Core
 
@@ -64,11 +73,11 @@ It supplies USDC to lending markets backed by blue-chip collateral - Lido wrappe
 These are high-liquidity, battle-tested assets with deep on-chain liquidity and well-established oracle infrastructure.
 The vault targets stable, lower-risk yield from borrowing demand against these widely held collateral types.
 
-| Market                                                                                                                     | Market ID         | LLTV | Supply cap |
-| -------------------------------------------------------------------------------------------------------------------------- | ----------------- | ---- | ---------- |
-| [wstETH / USDC](https://app.morpho.org/ethereum/market/0x6d2fba32b8649d92432d036c16aa80779034b7469b63abc259b17678857f31c2) | `0x6d2fba32…31c2` | 86%  | 10M USDC   |
-| [cbBTC / USDC](https://app.morpho.org/ethereum/market/0xba3ba077d9c838696b76e29a394ae9f0d1517a372e30fd9a0fc19c516fb4c5a7)  | `0xba3ba077…c5a7` | 86%  | 10M USDC   |
-| [kBTC / USDC](https://app.morpho.org/ethereum/market/0x7f1224a8598b97a8455d298bd58b0f720f1b4f19a815198b8cdecc9feedada93)   | `0x7f1224a8…da93` | 86%  | 1M USDC    |
+| Market                                                                                                                     | Market ID         | LLTV |
+| -------------------------------------------------------------------------------------------------------------------------- | ----------------- | ---- |
+| [wstETH / USDC](https://app.morpho.org/ethereum/market/0x6d2fba32b8649d92432d036c16aa80779034b7469b63abc259b17678857f31c2) | `0x6d2fba32…31c2` | 86%  |
+| [cbBTC / USDC](https://app.morpho.org/ethereum/market/0xba3ba077d9c838696b76e29a394ae9f0d1517a372e30fd9a0fc19c516fb4c5a7)  | `0xba3ba077…c5a7` | 86%  |
+| [kBTC / USDC](https://app.morpho.org/ethereum/market/0x7f1224a8598b97a8455d298bd58b0f720f1b4f19a815198b8cdecc9feedada93)   | `0x7f1224a8…da93` | 86%  |
 
 ### Kabu
 
@@ -80,31 +89,31 @@ Given the higher volatility and lower liquidity of these assets compared to blue
 
 **Ethereum (USDC)**
 
-| Market                                                                                                                     | Market ID         | LLTV  | Supply cap |
-| -------------------------------------------------------------------------------------------------------------------------- | ----------------- | ----- | ---------- |
-| [MORPHO / USDC](https://app.morpho.org/ethereum/market/0x6d95bf5fad1b0427205ee2b595f80b52e22394173de0832efa79fde88abb8525) | `0x6d95bf5f…8525` | 62.5% | 2M USDC    |
-| [EIGEN / USDC](https://app.morpho.org/ethereum/market/0x6d1dae6238f6f296abb77d9e17a8429132458146bc89d1d2b20516b87a40dee7)  | `0x6d1dae62…dee7` | 62.5% | 1M USDC    |
-| [ONDO / USDC](https://app.morpho.org/ethereum/market/0x7dea3baf843210ce0a4a9e6374cea47dcd55384fb36d2d701e69b221867b39e5)   | `0x7dea3baf…39e5` | 62.5% | 1M USDC    |
-| [SYRUP / USDC](https://app.morpho.org/ethereum/market/0x38fa7d75c15a0f11cc46e2d1987a05c26a836d0da6b4430657ec5ece38a25a45)  | `0x38fa7d75…5a45` | 62.5% | 500k USDC  |
-| [ENA / USDC](https://app.morpho.org/ethereum/market/0xc0ed4e0113f9d0c72a0d6e8d43a1662b8f24c90ead3773bc4315ccc199b73018)    | `0xc0ed4e01…3018` | 62.5% | 500k USDC  |
-| [UNI / USDC](https://app.morpho.org/ethereum/market/0x3878c6695cb95356a248e0adbcdbc89880005ebba1e73a3c1ed85b406bba5eb8)    | `0x3878c669…5eb8` | 77%   | 500k USDC  |
-| [COMP / USDC](https://app.morpho.org/ethereum/market/0x9b966d26e14749cdf3be6fcf44ef404f1428b3c2f8c9e9a5172437e440597715)   | `0x9b966d26…7715` | 62.5% | 100k USDC  |
-| [FLUID / USDC](https://app.morpho.org/ethereum/market/0xaf53761f4931911877474ab8c7ff856987207ee7ec15e8513ff9cf86939229a0)  | `0xaf53761f…29a0` | 62.5% | 60k USDC   |
-| [API3 / USDC](https://app.morpho.org/ethereum/market/0x70dfbd2705d10d5dfb4d89e07e2bb860b5a624ce2f97e209ab9f5308bf6c67a1)   | `0x70dfbd27…67a1` | 62.5% | 50k USDC   |
+| Market                                                                                                                     | Market ID         | LLTV  |
+| -------------------------------------------------------------------------------------------------------------------------- | ----------------- | ----- |
+| [MORPHO / USDC](https://app.morpho.org/ethereum/market/0x6d95bf5fad1b0427205ee2b595f80b52e22394173de0832efa79fde88abb8525) | `0x6d95bf5f…8525` | 62.5% |
+| [EIGEN / USDC](https://app.morpho.org/ethereum/market/0x6d1dae6238f6f296abb77d9e17a8429132458146bc89d1d2b20516b87a40dee7)  | `0x6d1dae62…dee7` | 62.5% |
+| [ONDO / USDC](https://app.morpho.org/ethereum/market/0x7dea3baf843210ce0a4a9e6374cea47dcd55384fb36d2d701e69b221867b39e5)   | `0x7dea3baf…39e5` | 62.5% |
+| [SYRUP / USDC](https://app.morpho.org/ethereum/market/0x38fa7d75c15a0f11cc46e2d1987a05c26a836d0da6b4430657ec5ece38a25a45)  | `0x38fa7d75…5a45` | 62.5% |
+| [ENA / USDC](https://app.morpho.org/ethereum/market/0xc0ed4e0113f9d0c72a0d6e8d43a1662b8f24c90ead3773bc4315ccc199b73018)    | `0xc0ed4e01…3018` | 62.5% |
+| [UNI / USDC](https://app.morpho.org/ethereum/market/0x3878c6695cb95356a248e0adbcdbc89880005ebba1e73a3c1ed85b406bba5eb8)    | `0x3878c669…5eb8` | 77%   |
+| [COMP / USDC](https://app.morpho.org/ethereum/market/0x9b966d26e14749cdf3be6fcf44ef404f1428b3c2f8c9e9a5172437e440597715)   | `0x9b966d26…7715` | 62.5% |
+| [FLUID / USDC](https://app.morpho.org/ethereum/market/0xaf53761f4931911877474ab8c7ff856987207ee7ec15e8513ff9cf86939229a0)  | `0xaf53761f…29a0` | 62.5% |
+| [API3 / USDC](https://app.morpho.org/ethereum/market/0x70dfbd2705d10d5dfb4d89e07e2bb860b5a624ce2f97e209ab9f5308bf6c67a1)   | `0x70dfbd27…67a1` | 62.5% |
 
 **Base (WETH)**
 
-| Market                                                                                                                  | Market ID         | LLTV  | Supply cap |
-| ----------------------------------------------------------------------------------------------------------------------- | ----------------- | ----- | ---------- |
-| [cbXRP / WETH](https://app.morpho.org/base/market/0x3b450af515095f290141e7eefd11a57e30d44609b6c4f4192a1187e2125367af)   | `0x3b450af5…67af` | 77%   | 160 WETH   |
-| [cbHYPE / WETH](https://app.morpho.org/base/market/0xcd609ceadf0cb94a5bef201a2bb4374b8a302e0bf66c3bf79d7999c656bebcaf)  | `0xcd609cea…bcaf` | 77%   | 120 WETH   |
-| [VVV / WETH](https://app.morpho.org/base/market/0xa84351c9d5be1d05f6b2d93df58ff8764ba54b70daa6c41529278ac4d1bc3c5b)     | `0xa84351c9…3c5b` | 62.5% | 110 WETH   |
-| [MORPHO / WETH](https://app.morpho.org/base/market/0x71511d934dddf124c73b7d7328e2ed4a7d13deeecf9ef061dad924a56b72a87f)  | `0x71511d93…a87f` | 77%   | 80 WETH    |
-| [cbADA / WETH](https://app.morpho.org/base/market/0x7f04c6c639d5dbb308842b33de63707cedc4303687611bb382bbf72381da0633)   | `0x7f04c6c6…0633` | 77%   | 65 WETH    |
-| [VIRTUAL / WETH](https://app.morpho.org/base/market/0x23c2ad09b57469016831bc5ff9b13a7ddfc559698b42876d3625298e6dd7ef9d) | `0x23c2ad09…ef9d` | 77%   | 55 WETH    |
-| [cbZEC / WETH](https://app.morpho.org/base/market/0xce88294a6dccb690cf329de7b13c42c4c2098491bf50056e762ff8798ee21c4f)   | `0xce88294a…1c4f` | 77%   | 25 WETH    |
-| [cbLTC / WETH](https://app.morpho.org/base/market/0x4f06ffe87a1bd5356a4278f15b6ee9b0e279956aa4925f1baad4c2aa803b7ab4)   | `0x4f06ffe8…7ab4` | 77%   | 20 WETH    |
-| [cbDOGE / WETH](https://app.morpho.org/base/market/0xcf3682357b9327af158e537ab6b02e793581b49f5454600b155f3973f201cfe5)  | `0xcf368235…cfe5` | 77%   | 16 WETH    |
+| Market                                                                                                                  | Market ID         | LLTV  |
+| ----------------------------------------------------------------------------------------------------------------------- | ----------------- | ----- |
+| [cbXRP / WETH](https://app.morpho.org/base/market/0x3b450af515095f290141e7eefd11a57e30d44609b6c4f4192a1187e2125367af)   | `0x3b450af5…67af` | 77%   |
+| [cbHYPE / WETH](https://app.morpho.org/base/market/0xcd609ceadf0cb94a5bef201a2bb4374b8a302e0bf66c3bf79d7999c656bebcaf)  | `0xcd609cea…bcaf` | 77%   |
+| [VVV / WETH](https://app.morpho.org/base/market/0xa84351c9d5be1d05f6b2d93df58ff8764ba54b70daa6c41529278ac4d1bc3c5b)     | `0xa84351c9…3c5b` | 62.5% |
+| [MORPHO / WETH](https://app.morpho.org/base/market/0x71511d934dddf124c73b7d7328e2ed4a7d13deeecf9ef061dad924a56b72a87f)  | `0x71511d93…a87f` | 77%   |
+| [cbADA / WETH](https://app.morpho.org/base/market/0x7f04c6c639d5dbb308842b33de63707cedc4303687611bb382bbf72381da0633)   | `0x7f04c6c6…0633` | 77%   |
+| [VIRTUAL / WETH](https://app.morpho.org/base/market/0x23c2ad09b57469016831bc5ff9b13a7ddfc559698b42876d3625298e6dd7ef9d) | `0x23c2ad09…ef9d` | 77%   |
+| [cbZEC / WETH](https://app.morpho.org/base/market/0xce88294a6dccb690cf329de7b13c42c4c2098491bf50056e762ff8798ee21c4f)   | `0xce88294a…1c4f` | 77%   |
+| [cbLTC / WETH](https://app.morpho.org/base/market/0x4f06ffe87a1bd5356a4278f15b6ee9b0e279956aa4925f1baad4c2aa803b7ab4)   | `0x4f06ffe8…7ab4` | 77%   |
+| [cbDOGE / WETH](https://app.morpho.org/base/market/0xcf3682357b9327af158e537ab6b02e793581b49f5454600b155f3973f201cfe5)  | `0xcf368235…cfe5` | 77%   |
 
 ### Api3 dCOMP
 
@@ -114,10 +123,10 @@ While preserving the inherent voting power of the underlying COMP, this wrapper 
 
 The Api3 dCOMP vault supplies the USDC borrow-side liquidity for this market, making the mechanism viable.
 
-| Market                                                                                                                    | Market ID         | LLTV  | Supply cap |
-| ------------------------------------------------------------------------------------------------------------------------- | ----------------- | ----- | ---------- |
-| [dCOMP / USDC](https://app.morpho.org/ethereum/market/0x24852d8d7464402ddcd717415e009d42bf7427d6a8893487f83c75ee0f4a0ea6) | `0x24852d8d…0ea6` | 62.5% | 12M USDC   |
-| [cbBTC / USDC](https://app.morpho.org/ethereum/market/0xba3ba077d9c838696b76e29a394ae9f0d1517a372e30fd9a0fc19c516fb4c5a7) | `0xba3ba077…c5a7` | 86%   | 10M USDC   |
+| Market                                                                                                                    | Market ID         | LLTV  |
+| ------------------------------------------------------------------------------------------------------------------------- | ----------------- | ----- |
+| [dCOMP / USDC](https://app.morpho.org/ethereum/market/0x24852d8d7464402ddcd717415e009d42bf7427d6a8893487f83c75ee0f4a0ea6) | `0x24852d8d…0ea6` | 62.5% |
+| [cbBTC / USDC](https://app.morpho.org/ethereum/market/0xba3ba077d9c838696b76e29a394ae9f0d1517a372e30fd9a0fc19c516fb4c5a7) | `0xba3ba077…c5a7` | 86%   |
 
 ## Liquidity adapter
 
@@ -147,12 +156,11 @@ Each of the vaults can be also accessed through the Morpho app, where API3 opera
 
 ## Fees
 
-Each API3 vault charges a single **5% performance fee** on the interest earned from borrowers (see [vault architecture](/curation/roles-and-operations#vault-architecture)).
+API3 vaults charge no fees.
+The performance fee on the interest earned from borrowers (see [vault architecture](/curation/roles-and-operations#vault-architecture)) was 5% and is set to 0% for the wind-down.
 There is no management fee on assets under management.
 
 | Fee type        | Amount |
 | --------------- | ------ |
-| Performance fee | 5%     |
+| Performance fee | 0%     |
 | Management fee  | 0%     |
-
-The performance fee is charged only on interest earned from borrowers, not on deposited principal.
