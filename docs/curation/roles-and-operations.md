@@ -32,11 +32,14 @@ Each API3 vault is a [Morpho Vault V2](https://docs.morpho.org/learn/concepts/va
 Depositor → Vault → Adapter → Morpho Markets
 ```
 
-Depositors supply the vault's asset (such as USDC) and receive vault shares. The vault routes capital into the underlying Morpho markets through a market adapter, and the API3 role structure and governance controls described above apply at the vault level. The 5% performance fee is charged here (see [Fees](/curation/#fees)).
+Depositors supply the vault's asset (such as USDC) and receive vault shares. The vault routes capital into the underlying Morpho markets through a market adapter, and the API3 role structure and governance controls described above apply at the vault level. The vaults charge no fees (see [Fees](/curation/#fees)).
 
 Changes that could increase risk to depositors - adding a market adapter or raising a supply cap - are subject to a 7-day timelock, giving depositors advance notice before they take effect. The sentinel can act immediately to reduce risk.
 
 ## Allocation and rebalancing
+
+During the [wind-down](/curation/wind-down), the vaults' liquidity is moved to idle and no longer rebalanced.
+The rest of this section describes the setup before it.
 
 Capital allocation across markets is automated.
 The API3 allocation bot monitors market conditions and rebalances the vault's positions to maintain target utilization and competitive APY.
