@@ -8,6 +8,14 @@ outline: deep
 
 # Curation
 
+::: warning ⚠️ Wind-down
+
+API3 is winding down its curated vaults and the markets they supplied. The vaults accept no new deposits and charge no fees.
+See [Wind-down](/curation/wind-down) for what depositors, borrowers and lenders need to do.
+The rest of this section describes how the vaults were set up to operate before the wind-down.
+
+:::
+
 API3 operates as a vault curator on [Morpho,](https://morpho.org/) a decentralized lending protocol.
 Morpho is a permissionless protocol that allows anyone to create isolated lending markets with custom parameters.
 Morpho Vaults aggregate deposits and allocate them across these markets, abstracting the complexity of individual market selection for depositors.
